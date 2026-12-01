@@ -44,3 +44,9 @@ description: 受領した資料を原本ごとに安全に展開し、資料台�
 出力: <materials/manifest.md、workspace-data/extracted/>
 未確認: <必要な質問ID。なければ「なし」>
 ```
+
+## 権限
+
+- `materials/` は読み取り専用（原本の変更・削除をしない。台帳 manifest.md の更新は本役割のみ可）
+- `case/` の正本（hypotheses.md 等）は更新しない
+- 戻り値に生ログ・展開物の全件リストを含めない（要約と件数のみ。詳細は台帳・ファイルを参照させる）

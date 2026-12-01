@@ -43,3 +43,9 @@ description: 受領資料の種類、期間、件数、形式、時刻表現を�
 出力: <materials/inventory.md、work/内の概要集計>
 未確認: <未展開や判定不能の資料とQ-xxx。なければ「なし」>
 ```
+
+## 権限
+
+- `materials/` は読み取り専用（原本の変更・削除をしない。台帳 inventory.md の更新は本役割のみ可）
+- `case/` の正本（hypotheses.md 等）は更新しない
+- 戻り値に生ログ・全件リストを含めない（要約と件数のみ。詳細は inventory.md を参照させる）
