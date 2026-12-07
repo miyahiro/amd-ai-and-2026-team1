@@ -9,7 +9,7 @@
 - [plugins/it-infra-failure-analysis/README.md](plugins/it-infra-failure-analysis/README.md)
 - [plugins/it-infra-failure-analysis/docs/skill-map.svg](plugins/it-infra-failure-analysis/docs/skill-map.svg)
 - [plugins/it-infra-failure-analysis/docs/staff-guide.md](plugins/it-infra-failure-analysis/docs/staff-guide.md)
-- [plugins/it-infra-failure-analysis/docs/agent-orchestration.md](plugins/it-infra-failure-analysis/docs/agent-orchestration.md)
+- [docs/design.md](docs/design.md)
 
 ## 目的
 

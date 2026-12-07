@@ -11,8 +11,8 @@
 | 担当 | 役割 |
 |---|---|
 | 顧客 | 障害の申告、質問への回答、資料の提供（やり取りの相手はサポート要員） |
-| サポート要員 | 申告と資料の投入、質問文と報告書の確認・修正・承認、顧客への送付 |
-| 本プラグイン | 質問案の作成、資料の取り込みと解析、根拠の管理、仮説の検証、報告書案の作成 |
+| サポート要員 | 申告と資料の投入、質問文と回答の確認・修正・承認、顧客への送付 |
+| 本プラグイン | 質問案の作成、資料の取り込みと解析、根拠の管理、緊急度の判断、仮説の検証、回答案の作成 |
 
 ### 1.1 目的
 
@@ -30,12 +30,42 @@
 
 ## 2. 全体の流れ
 
-| 段階 | 内容 | 主なエージェント |
+`orchestrator-agent` が解析状況を判断し、必要な作業を各エージェントへ依頼する。
+
+| 段階 | 作業 | 担当 |
+|---:|---|---|
+| 1 | 入力と資料を取り込み、解析状況を更新する | `orchestrator-agent`、`material-agent` |
+| 2 | 緊急度と影響範囲を判断し、必要なら暫定対処やエスカレーションを提示する | `orchestrator-agent` |
+| 3 | 原因の部位を推定し、仮説を立てる（過去事例も参照） | `orchestrator-agent`、`analysis-agent` |
+| 4 | 手元の資料で仮説の支持と反証を調べ、根本原因へ掘り下げる | `analysis-agent` |
+| 5 | 原因を含む回答案をレビューする | `review-agent` |
+| 6 | 回答と、追加の質問・資料依頼をまとめて作る | `orchestrator-agent` |
+| 7 | サポート要員が確認して顧客へ送る | サポート要員 |
+| 8 | 返答を受けたら段階1へ戻る。解決または引き継ぎなら記録して終了する | `orchestrator-agent` |
+
+### 2.1 調査の繰り返し
+
+「仮説を立てて調べる」は、1回の入力につき3回までとする。上限に達したら、分かったこと、不明なこと、次に必要なものをまとめて回答の作成へ進む。
+
+### 2.2 回答の種類
+
+| 回答の種類 | 内容 | 出す条件 |
 |---|---|---|
-| 1. 初回受付 | 申告の整理、顧客への質問案の作成 | orchestrator-agent |
-| 2. 資料取り込み・調査 | 原本の安全な展開、形式・期間・時刻表現の把握 | material-ingestion-agent、material-profiling-agent |
-| 3. 解析 | 解析プログラムの整備、ログ集計と根拠登録、時系列整理、設定・文書・事例の調査 | tool-development-agent、log-analysis-agent、timeline-organizer、doc-investigator、case-researcher |
-| 4. 検証・報告 | 反論による検証、品質の採点、報告書案の作成 | challenger、answer-quality-gate、reporter |
+| 状況報告 | 受領した情報、調査中の内容、次の対応。原因は述べない | いつでも出せる |
+| 暫定回答 | 推定される原因と対処案。「推定」と明記する | レビュー判定が「回答可」または「条件付き回答可」 |
+| 最終回答 | 確定した原因と対処（報告書） | レビュー判定が「回答可」で、仮説が `confirmed` |
+
+### 2.3 質問の出し方
+
+サポート要員には、必要な質問と資料依頼をすべて、優先順と理由を添えて提示する。顧客向けの文面は、通常は必要な質問をテーマごとに見出しで区切り、1通にまとめる。顧客が混乱している、怒っている、ITに不慣れな場合は、優先度の高いものから1問ずつ送る。サポート要員はこの送り方を変更できる。
+
+### 2.4 終了条件
+
+- **解決:** 対処後に解決を確認した。対応履歴として残す
+- **原因確定で終了:** 最終回答を送り、これ以上の対応が不要
+- **引き継ぎ:** 追加の情報が得られない、または担当者の対応が必要
+
+### 2.5 解析の記録
 
 解析の状態と結果は、案件ごとのワークスペースに記録する。主な記録は次のIDで追跡する。
 
@@ -55,7 +85,7 @@
 |---|---|---|
 | 共通 | `workspace-conventions` | フォルダ、ID、正本、根拠、再開手順のルールを全工程で統一し、判断を会話の記憶だけに残さない |
 | 共通 | `context-extraction` | ログや文書を全文読みせず、問いに必要な行・項目だけを有限件数で切り取り、LLMのコンテキスト上限を超えないようにする |
-| 受付 | `intake-triage` | 最初の曖昧な申告を解析に必要な最小限の情報へ整理し、次に使うスキルと追加質問を決める |
+| 受付 | `intake-triage` | 最初の曖昧な申告を解析に必要な最小限の情報へ整理し、緊急度と追加質問を決める |
 | 受付 | `clarifying-questions` | 不足情報を原因候補の絞り込みに使える質問へ変え、内容・順序・優先度を決める |
 | 受付 | `customer-intake-ux` | ITに詳しくない顧客でも答えられるよう、配慮のある短い質問文面と操作案内を作る |
 | 資料 | `material-ingestion` | 原本を変えずにアーカイブを安全に展開し、資料台帳・ハッシュ・原本内パスを登録する |
@@ -70,51 +100,30 @@
 
 ## 4. エージェント一覧
 
-定義場所は `plugins/it-infra-failure-analysis/agents/<エージェント名>.md`。全11エージェント。
+定義場所は `plugins/it-infra-failure-analysis/agents/<エージェント名>.md`。全4エージェント。
 
 ### 4.1 目的と使用スキル
 
 | エージェント | 目的 | 使用スキル |
 |---|---|---|
-| `orchestrator-agent` | 解析全体の進行を管理する統括役。委任、並行制御、正本（`case/`）の更新、結果の統合を行う | `workspace-conventions`、`intake-triage`、`customer-intake-ux`、`clarifying-questions`、`context-extraction`、`timeline-correlation`、`knowledge-lookup`、`config-review`、`hypothesis-verification`、`reporting` |
-| `material-ingestion-agent` | 受領資料を原本を保ったまま安全に展開し、台帳へ登録する。解析はしない | `workspace-conventions`、`material-ingestion`、`context-extraction` |
-| `material-profiling-agent` | 資料の形式、期間、件数、時刻表現を把握し、後工程向けの読み方を整理する。原因推定はしない | `workspace-conventions`、`material-profiling`、`context-extraction` |
-| `tool-development-agent` | 集計・構造化・時刻正規化のプログラムをテスト付きで整備する。結果の解釈はしない | `workspace-conventions`、`tool-development`、`context-extraction` |
-| `log-analysis-agent` | ログを集計して異常開始点や偏りを調べ、根拠として登録する。原因は断定しない | `workspace-conventions`、`context-extraction`、`log-analysis`、`timeline-correlation`、`knowledge-lookup`、`config-review`、`hypothesis-verification` |
-| `timeline-organizer` | 複数種類の事象を同じ時間軸に並べ、因果関係の候補を案として提出する | `workspace-conventions`、`timeline-correlation`、`context-extraction` |
-| `doc-investigator` | 設定とログを照合し、既定値への依存を洗い出し、マニュアルで仕様を確認する | `workspace-conventions`、`config-review`、`knowledge-lookup` |
-| `case-researcher` | 対応履歴から類似事例を探し、類似点と相違点を整理して記録する | `workspace-conventions`、`knowledge-lookup` |
-| `challenger` | 結論を否定する立場から、見落とし、別の説明、時系列の矛盾、根拠の不足、対症療法の混入を検証する | `workspace-conventions`、`hypothesis-verification` |
-| `answer-quality-gate` | 最終回答の前に候補原因の根拠と確信度を採点し、回答可否の案と追加調査・質問を提案する | `workspace-conventions`、`hypothesis-verification`、`reporting` |
-| `reporter` | 根拠、仮説、影響、対処案、未確認事項を、サポート要員の確認に回せる報告書案にまとめる | `workspace-conventions`、`reporting` |
+| `orchestrator-agent` | 解析状況と緊急度を判断して作業を依頼し、正本の更新、質問案と回答案の作成を行う | `workspace-conventions`、`intake-triage`、`customer-intake-ux`、`clarifying-questions`、`hypothesis-verification`、`knowledge-lookup`、`reporting` |
+| `material-agent` | 受領資料を原本を保ったまま展開・登録し、解析前の読み方を整理する | `workspace-conventions`、`material-ingestion`、`material-profiling`、`context-extraction` |
+| `analysis-agent` | 指定された問いについて調査・解析し、根拠を登録する。原因は断定しない | `workspace-conventions`、`context-extraction`、`log-analysis`、`tool-development`、`timeline-correlation`、`config-review`、`knowledge-lookup` |
+| `review-agent` | 結論を否定する立場で検証し、確信度を採点して回答可否を提案する | `workspace-conventions`、`hypothesis-verification`、`reporting` |
 
 ### 4.2 主な出力先
 
 | エージェント | 主な出力先 |
 |---|---|
-| `orchestrator-agent` | `case/`、`share/` |
-| `material-ingestion-agent` | `materials/manifest.md`、`workspace-data/` |
-| `material-profiling-agent` | `materials/inventory.md`、`work/` |
-| `tool-development-agent` | `programs/`、`work/` |
-| `log-analysis-agent` | `case/evidence/`、`work/` |
-| `timeline-organizer` | `work/` |
-| `doc-investigator` | `case/evidence/`、`knowledge/` |
-| `case-researcher` | `knowledge/` |
-| `challenger` | `scratchpads/challenger/`、`case/evidence/` |
-| `answer-quality-gate` | `work/` |
-| `reporter` | `share/report/` |
+| `orchestrator-agent` | `case/`、`share/`、`knowledge/` |
+| `material-agent` | `materials/manifest.md`、`materials/inventory.md`、`workspace-data/` |
+| `analysis-agent` | `case/evidence/`、`programs/`、`knowledge/`、`work/` |
+| `review-agent` | `work/`、`case/evidence/` |
 
 `case/` の正本は `orchestrator-agent` だけが更新する。例外として `case/evidence/` には、他のエージェントも新しい根拠ファイルを追加できる（既存ファイルは上書きしない）。
 
-## 5. 現状の課題
+## 5. 設計上の判断
 
-`orchestrator-agent` の定義と、プラグインの README、`docs/agents.md`、`docs/agent-orchestration.md` は、5エージェント構成のままになっている。次の6エージェントは定義ファイルがあるが、委任の条件と順序が統括側に定められていない。
-
-- `timeline-organizer`
-- `doc-investigator`
-- `case-researcher`
-- `challenger`
-- `answer-quality-gate`
-- `reporter`
-
-このため、2章の段階3・4における6エージェントの配置は、各定義の役割から整理したものである。
+- **レビューは独立させる。** `review-agent` には回答案と仮説IDだけを渡し、結論に至った経緯を引き継がない。解析した側が自分の結論を追認するのを避けるためである。
+- **手順はスキルに置く。** エージェントは、文脈を分ける必要がある単位（資料準備、調査・解析、レビュー）に限る。
+- **並行処理は同じ定義の複数起動で行う。** 独立した問いは `analysis-agent` を複数起動する。

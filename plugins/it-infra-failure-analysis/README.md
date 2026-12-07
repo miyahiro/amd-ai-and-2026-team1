@@ -16,8 +16,8 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 
 | 順番 | スキル | 役割 |
 |---|---|---|
-| 0 | [intake-triage](skills/intake-triage/SKILL.md) | 初回申告を整理し、次に使うスキルを1つに決める |
-| 1 | [customer-intake-ux](skills/customer-intake-ux/SKILL.md) | 1回1問・操作手順だけの短い質問文を、誠意と配慮のある文体で作る |
+| 0 | [intake-triage](skills/intake-triage/SKILL.md) | 初回申告を整理し、緊急度と追加質問を決める |
+| 1 | [customer-intake-ux](skills/customer-intake-ux/SKILL.md) | 操作手順だけで答えられる短い質問文を、誠意と配慮のある文体で作る |
 | 2 | [workspace-conventions](skills/workspace-conventions/SKILL.md) | フォルダ、ID、根拠、再開手順の共通ルールを定める |
 | 3 | [material-ingestion](skills/material-ingestion/SKILL.md) | 原本を変えずに安全に展開し、台帳へ登録する |
 | 4 | [material-profiling](skills/material-profiling/SKILL.md) | 資料の形式、期間、時刻表現を把握する |
@@ -42,7 +42,7 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 3. `customer-intake-ux`
 4. `clarifying-questions`
 
-この段階では、原因を推定しない。怒っている顧客にも誠意が伝わる1問ずつの質問で、必要情報を揃える。運用側は、エージェントが作った質問文の確認と承認だけを行う。
+この段階では、原因を推定しない。怒っている顧客にも誠意が伝わる質問で、必要情報を揃える。運用側は、エージェントが作った質問文の確認と承認だけを行う。
 
 ### 2. 資料が届いた段階
 
@@ -87,38 +87,17 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-このプラグインは、解析全体を5エージェントで回す。
+`orchestrator-agent` が案件の状態を判断し、残りの3エージェントへ作業を依頼する。
 
-| # | エージェント | 役割 |
-|---:|---|---|
-| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、下位診断スキル指示、正本更新、結果統合 |
-| 2 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
-| 3 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
-| 4 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
-| 5 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
+| エージェント | 役割 |
+|---|---|
+| [orchestrator-agent](agents/orchestrator-agent.md) | 状態の判断、作業の依頼、正本の更新、質問案と報告書案の作成 |
+| [material-agent](agents/material-agent.md) | 資料の取り込みと概要調査 |
+| [analysis-agent](agents/analysis-agent.md) | ログ解析、解析プログラム、時系列、設定・文書・事例の調査 |
+| [review-agent](agents/review-agent.md) | 結論への反論と、回答前の品質採点 |
 
-### 進行の基本順序
-
-1. `orchestrator-agent`
-2. `material-ingestion-agent`
-3. `material-profiling-agent`
-4. `tool-development-agent`
-5. `log-analysis-agent`
-
-初回受付は、`orchestrator-agent`が`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
-
-### 下位診断スキル
-
-解析後半で、次のスキルを`orchestrator-agent`の指示に従って使う。
-
-1. `timeline-correlation`
-2. `knowledge-lookup`
-3. `config-review`
-4. `hypothesis-verification`
-5. `reporting`
-
-各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。  
-5エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
+解析の流れ、回答の種類、終了条件は [orchestrator-agent](agents/orchestrator-agent.md) に定義している。
+目的と使用スキルの一覧は、[設計書](../../docs/design.md)にまとめている。
 
 ## カスタムエージェントの追加
 
