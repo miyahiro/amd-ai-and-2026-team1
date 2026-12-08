@@ -1,10 +1,10 @@
 ---
 id: E-xxx
 created: "<ISO 8601形式>"
-agent: log-analysis
+agent: "<登録したエージェント（使ったスキル）>"
 sources: [M-xxx]
-program: "programs/<program>.py"
-output: "work/<output>.csv"
+program: "<programs/<program>.py。プログラムを使わない場合は「なし」>"
+output: "<work/<output>.csv。出力ファイルがない場合は「なし」>"
 related_hypotheses: []
 ---
 

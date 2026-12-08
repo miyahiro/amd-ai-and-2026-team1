@@ -1,6 +1,6 @@
 ---
 name: material-ingestion
-description: 障害資料の原本を変更せず、zip・tar・tar.gz・gz等を安全に展開して資料台帳・ハッシュ・原本内パスを登録するスキル。受領資料をworkspace-dataへ取り込むF1では必ず使う。
+description: 障害資料の原本を変更せず、zip・tar・tar.gz・gz等を安全に展開して資料台帳・ハッシュ・原本内パスを登録するスキル。段階1で受領資料をworkspace-dataへ取り込むときは必ず使う。
 ---
 
 # Material ingestion

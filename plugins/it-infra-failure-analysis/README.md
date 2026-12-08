@@ -30,17 +30,19 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 | 11 | [config-review](skills/config-review/SKILL.md) | 設定とログを照合し、既定値に依存している箇所と変更履歴を洗い出す |
 | 12 | [hypothesis-verification](skills/hypothesis-verification/SKILL.md) | 仮説と反証を台帳で管理し、根本原因を判定基準（4点）で判定する |
 | 13 | [reporting](skills/reporting/SKILL.md) | 事実・推測・不明を書き分け、危険操作に警告を付けた報告書を作る |
+| 14 | [case-records](skills/case-records/SKILL.md) | 正本と質問の状態を情報が得られるたびに更新し、再開時に反映漏れを照合する（統括エージェントが使う） |
 
 ## 使い方
 
 ### 1. 初回申告だけの段階
 
-次の4スキルだけを使う。
+次の5スキルだけを使う。
 
 1. `workspace-conventions`
-2. `intake-triage`
-3. `customer-intake-ux`
-4. `clarifying-questions`
+2. `case-records`
+3. `intake-triage`
+4. `customer-intake-ux`
+5. `clarifying-questions`
 
 この段階では、原因を推定しない。怒っている顧客にも誠意が伝わる質問で、必要情報を揃える。運用側は、エージェントが作った質問文の確認と承認だけを行う。
 

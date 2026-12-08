@@ -5,6 +5,8 @@ description: 「なぜ」を繰り返して仮説を立て、支持根拠と反�
 
 # 仮説検証手順
 
+最初に `../workspace-conventions/SKILL.md` を適用する。
+
 ## 0. 原則
 
 - **最初に見つかった異常で解析を止めない**（P3）。1 つの異常が見つかったら、それを「仮説の 1 つ」として台帳に置き、他の候補の探索を続ける
@@ -27,16 +29,7 @@ description: 「なぜ」を繰り返して仮説を立て、支持根拠と反�
 
 ## 2. 仮説台帳の運用
 
-`case/hypotheses.md` に次の形式で管理する:
-
-```markdown
-## H-003 <仮説の内容>
-- 状態: supported
-- 支持する根拠: E-012, E-014
-- 反証: なし
-- 未確認事項: Q-002
-- 次の検証: <次に確認すること>
-```
+`case/hypotheses.md` に、`../workspace-conventions/references/templates.md` の「`case/hypotheses.md`の1件分」の書式で管理する。追加情報で内容や状態が変わったら、「前回からの変更」に変更点と根拠IDを書く。
 
 状態遷移: `open` →（検証）→ `supported` / `rejected` / `needs-info` →（判定基準を満たし反論解消）→ `confirmed`
 

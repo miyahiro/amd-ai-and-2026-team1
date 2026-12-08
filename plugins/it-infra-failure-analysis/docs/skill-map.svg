@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1230" viewBox="0 0 1840 1230">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
@@ -6,82 +6,136 @@
     <style>
       .title { font: 700 40px system-ui, sans-serif; fill: #0f172a; }
       .group-title { font: 700 28px system-ui, sans-serif; fill: #334155; }
-      .box-title { font: 700 26px system-ui, sans-serif; fill: #0f172a; }
-      .box-sub { font: 400 20px system-ui, sans-serif; fill: #475569; }
+      .group-sub { font: 400 18px system-ui, sans-serif; fill: #64748b; }
+      .box-title { font: 700 21px system-ui, sans-serif; fill: #0f172a; }
+      .box-sub { font: 400 17px system-ui, sans-serif; fill: #475569; }
       .note { font: 400 20px system-ui, sans-serif; fill: #475569; }
       .box { fill: #ffffff; stroke: #334155; stroke-width: 3; rx: 16; }
       .group { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; rx: 24; }
+      .common { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 2; rx: 24; }
       .arrow { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
       .dashed { stroke-dasharray: 8 6; }
     </style>
   </defs>
 
-  <text class="title" x="80" y="80">障害解析スキル構成</text>
-  <text class="note" x="80" y="120">初回申告 → 少数回の質問 → 資料解析 → 根拠付き報告</text>
+  <text class="title" x="60" y="70">障害解析スキル構成（15スキル）</text>
+  <text class="note" x="60" y="110">初回申告 → 少数回の質問 → 資料解析 → 仮説の検証 → 根拠付き報告</text>
 
-  <rect class="group" x="80" y="160" width="520" height="820"/>
-  <text class="group-title" x="110" y="210">受付と質問</text>
+  <!-- 共通 -->
+  <rect class="common" x="60" y="140" width="1690" height="200"/>
+  <text class="group-title" x="90" y="182">共通</text>
+  <text class="group-sub" x="160" y="182">全工程で適用する</text>
 
-  <rect class="box" x="120" y="250" width="420" height="100"/>
-  <text class="box-title" x="150" y="290">0. intake-triage</text>
-  <text class="box-sub" x="150" y="320">初回申告を整理し、次のスキルを決める</text>
+  <rect class="box" x="100" y="205" width="500" height="110"/>
+  <text class="box-title" x="120" y="242">2. workspace-conventions</text>
+  <text class="box-sub" x="120" y="272">フォルダ、ID、根拠、再開手順の共通ルール</text>
+  <text class="box-sub" x="120" y="298">全エージェントが使う</text>
 
-  <rect class="box" x="120" y="430" width="420" height="100"/>
-  <text class="box-title" x="150" y="470">1. customer-intake-ux</text>
-  <text class="box-sub" x="150" y="500">答えやすい短い質問文を作る</text>
+  <rect class="box" x="645" y="205" width="500" height="110"/>
+  <text class="box-title" x="665" y="242">14. case-records</text>
+  <text class="box-sub" x="665" y="272">正本を情報が得られるたびに更新し、</text>
+  <text class="box-sub" x="665" y="298">再開時に反映漏れを照合する（統括が使う）</text>
 
-  <rect class="box" x="120" y="610" width="420" height="100"/>
-  <text class="box-title" x="150" y="650">8. clarifying-questions</text>
-  <text class="box-sub" x="150" y="680">質問の内容・順序・優先度を決める</text>
+  <rect class="box" x="1190" y="205" width="500" height="110"/>
+  <text class="box-title" x="1210" y="242">5. context-extraction</text>
+  <text class="box-sub" x="1210" y="272">ログや文書から必要な行だけを</text>
+  <text class="box-sub" x="1210" y="298">有限件数で切り取る</text>
 
-  <path class="arrow" d="M330 350 L330 430"/>
-  <path class="arrow" d="M330 530 L330 610"/>
+  <!-- 受付と質問 -->
+  <rect class="group" x="60" y="380" width="400" height="690"/>
+  <text class="group-title" x="90" y="422">受付と質問</text>
+  <text class="group-sub" x="90" y="450">orchestrator-agent</text>
 
-  <rect class="group" x="700" y="160" width="520" height="820"/>
-  <text class="group-title" x="730" y="210">資料と解析</text>
+  <rect class="box" x="85" y="470" width="350" height="100"/>
+  <text class="box-title" x="103" y="502">0. intake-triage</text>
+  <text class="box-sub" x="103" y="530">初回申告を整理し、</text>
+  <text class="box-sub" x="103" y="554">緊急度と追加質問を決める</text>
 
-  <rect class="box" x="740" y="250" width="420" height="100"/>
-  <text class="box-title" x="770" y="290">3. material-ingestion</text>
-  <text class="box-sub" x="770" y="320">原本を変えずに安全に展開する</text>
+  <rect class="box" x="85" y="620" width="350" height="100"/>
+  <text class="box-title" x="103" y="652">8. clarifying-questions</text>
+  <text class="box-sub" x="103" y="680">質問の内容・順序・優先度を</text>
+  <text class="box-sub" x="103" y="704">決める</text>
 
-  <rect class="box" x="740" y="430" width="420" height="100"/>
-  <text class="box-title" x="770" y="470">4. material-profiling</text>
-  <text class="box-sub" x="770" y="500">形式、期間、時刻表現を把握する</text>
+  <rect class="box" x="85" y="770" width="350" height="100"/>
+  <text class="box-title" x="103" y="802">1. customer-intake-ux</text>
+  <text class="box-sub" x="103" y="830">答えやすく配慮のある</text>
+  <text class="box-sub" x="103" y="854">短い質問文を作る</text>
 
-  <rect class="box" x="740" y="610" width="420" height="100"/>
-  <text class="box-title" x="770" y="650">5. context-extraction</text>
-  <text class="box-sub" x="770" y="680">必要な行だけを有限件数で切り取る</text>
+  <path class="arrow" d="M260 570 L260 620"/>
+  <path class="arrow" d="M260 720 L260 770"/>
 
-  <rect class="box" x="740" y="790" width="420" height="100"/>
-  <text class="box-title" x="770" y="830">6. log-analysis</text>
-  <text class="box-sub" x="770" y="860">集計、対応付け、根拠登録を行う</text>
+  <!-- 資料 -->
+  <rect class="group" x="490" y="380" width="400" height="690"/>
+  <text class="group-title" x="520" y="422">資料</text>
+  <text class="group-sub" x="520" y="450">material-agent</text>
 
-  <rect class="box" x="740" y="950" width="420" height="100"/>
-  <text class="box-title" x="770" y="990">7. tool-development</text>
-  <text class="box-sub" x="770" y="1020">解析プログラムとテストを整備する</text>
+  <rect class="box" x="515" y="470" width="350" height="100"/>
+  <text class="box-title" x="533" y="502">3. material-ingestion</text>
+  <text class="box-sub" x="533" y="530">原本を変えずに展開し、</text>
+  <text class="box-sub" x="533" y="554">資料台帳へ登録する</text>
 
-  <path class="arrow" d="M950 350 L950 430"/>
-  <path class="arrow" d="M950 530 L950 610"/>
-  <path class="arrow" d="M950 710 L950 790"/>
-  <path class="arrow" d="M950 890 L950 950"/>
+  <rect class="box" x="515" y="620" width="350" height="100"/>
+  <text class="box-title" x="533" y="652">4. material-profiling</text>
+  <text class="box-sub" x="533" y="680">形式・期間・文字コード・</text>
+  <text class="box-sub" x="533" y="704">時刻表現を把握する</text>
 
-  <rect class="group" x="1280" y="160" width="240" height="820"/>
-  <text class="group-title" x="1310" y="210">共通</text>
+  <path class="arrow" d="M690 570 L690 620"/>
 
-  <rect class="box" x="1300" y="430" width="200" height="160"/>
-  <text class="box-title" x="1325" y="470">2. workspace-</text>
-  <text class="box-title" x="1325" y="500">conventions</text>
-  <text class="box-sub" x="1325" y="540">ID、根拠、</text>
-  <text class="box-sub" x="1325" y="570">再開手順の規約</text>
+  <!-- 解析 -->
+  <rect class="group" x="920" y="380" width="400" height="690"/>
+  <text class="group-title" x="950" y="422">解析</text>
+  <text class="group-sub" x="950" y="450">analysis-agent（問いに応じて選ぶ）</text>
 
-  <path class="arrow dashed" d="M1300 510 L540 300"/>
-  <path class="arrow dashed" d="M1300 510 L540 480"/>
-  <path class="arrow dashed" d="M1300 510 L540 660"/>
-  <path class="arrow dashed" d="M1300 510 L1160 300"/>
-  <path class="arrow dashed" d="M1300 510 L1160 480"/>
-  <path class="arrow dashed" d="M1300 510 L1160 660"/>
-  <path class="arrow dashed" d="M1300 510 L1160 840"/>
-  <path class="arrow dashed" d="M1300 510 L1160 1000"/>
+  <rect class="box" x="945" y="470" width="350" height="100"/>
+  <text class="box-title" x="963" y="502">6. log-analysis</text>
+  <text class="box-sub" x="963" y="530">集計・対応付け・異常開始点を</text>
+  <text class="box-sub" x="963" y="554">調べ、根拠を登録する</text>
 
-  <text class="note" x="80" y="1040">初回は「intake-triage → customer-intake-ux → clarifying-questions」だけを使う。資料が届いて初めて右側の解析スキルを使う。</text>
+  <rect class="box" x="945" y="590" width="350" height="100"/>
+  <text class="box-title" x="963" y="622">7. tool-development</text>
+  <text class="box-sub" x="963" y="650">解析プログラムを</text>
+  <text class="box-sub" x="963" y="674">テスト付きで整備する</text>
+
+  <rect class="box" x="945" y="710" width="350" height="100"/>
+  <text class="box-title" x="963" y="742">9. timeline-correlation</text>
+  <text class="box-sub" x="963" y="770">ログ・構成変更・症状を</text>
+  <text class="box-sub" x="963" y="794">同じ時間軸に並べる</text>
+
+  <rect class="box" x="945" y="830" width="350" height="100"/>
+  <text class="box-title" x="963" y="862">11. config-review</text>
+  <text class="box-sub" x="963" y="890">設定とログを照合し、既定値</text>
+  <text class="box-sub" x="963" y="914">依存と変更履歴を洗い出す</text>
+
+  <rect class="box" x="945" y="950" width="350" height="100"/>
+  <text class="box-title" x="963" y="982">10. knowledge-lookup</text>
+  <text class="box-sub" x="963" y="1010">マニュアル・公開情報・事例を</text>
+  <text class="box-sub" x="963" y="1034">出典付きで調べる</text>
+
+  <!-- 検証と報告 -->
+  <rect class="group" x="1350" y="380" width="400" height="690"/>
+  <text class="group-title" x="1380" y="422">検証と報告</text>
+  <text class="group-sub" x="1380" y="450">orchestrator-agent、review-agent</text>
+
+  <rect class="box" x="1375" y="470" width="350" height="100"/>
+  <text class="box-title" x="1393" y="502" style="font-size:19px">12. hypothesis-verification</text>
+  <text class="box-sub" x="1393" y="530">仮説と反証を管理し、</text>
+  <text class="box-sub" x="1393" y="554">4つの基準で根本原因を判定</text>
+
+  <rect class="box" x="1375" y="620" width="350" height="100"/>
+  <text class="box-title" x="1393" y="652">13. reporting</text>
+  <text class="box-sub" x="1393" y="680">事実・推測・不明を書き分け、</text>
+  <text class="box-sub" x="1393" y="704">警告付きの報告書を作る</text>
+
+  <path class="arrow" d="M1550 570 L1550 620"/>
+
+  <!-- 工程の流れ -->
+  <path class="arrow" d="M435 520 L515 520"/>
+  <path class="arrow" d="M865 520 L945 520"/>
+  <path class="arrow" d="M1295 520 L1375 520"/>
+
+  <!-- 返答を受けたら受付へ戻る -->
+  <path class="arrow dashed" d="M1550 720 L1550 1110 L260 1110 L260 870"/>
+  <text class="note" x="600" y="1145">顧客の返答を受けたら受付へ戻る（段階8 → 段階1）</text>
+
+  <text class="note" x="60" y="1200">初回申告の段階では「受付と質問」のスキルだけを使い、原因を推定しない。資料が届いてから「資料」「解析」のスキルを使う。</text>
 </svg>

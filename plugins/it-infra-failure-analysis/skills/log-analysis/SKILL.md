@@ -1,6 +1,6 @@
 ---
 name: log-analysis
-description: 障害ログの集計・時間帯分布・開始終了の対応付け・異常開始点・送信元や対象別の偏りを、根拠ID付きで調べるスキル。F3の全体把握やF4〜F6で追加集計が必要なときに使う。
+description: 障害ログの集計・時間帯分布・開始終了の対応付け・異常開始点・送信元や対象別の偏りを、根拠ID付きで調べるスキル。段階3の全体把握や、段階4で追加集計が必要なときに使う。
 ---
 
 # Log analysis
@@ -73,7 +73,7 @@ description: 障害ログの集計・時間帯分布・開始終了の対応付�
 
 ## 根拠と解釈を分ける
 
-根拠ファイルは`assets/evidence-template.md`を使い、原則として新しい`case/evidence/E-xxx.md`を1件作成する。`case/evidence/`以外の正本は変更しない。
+根拠ファイルは`../workspace-conventions/assets/evidence-template.md`を使い、原則として新しい`case/evidence/E-xxx.md`を1件作成する。`case/evidence/`以外の正本は変更しない。
 
 - 「事実」には件数、比率、時刻、対象範囲だけを書く。
 - 「再現方法」には実行コマンド、プログラム、引数、出力パスを書く。
