@@ -1,55 +1,37 @@
 # 反映漏れの照合方法
 
-ワークスペースルートで実行する。どの確認も、ファイル名・ID・フロントマター・見出しだけを対象にし、出力件数に上限を付ける。根拠ファイルの本文や生ログは読まない。
+## 実行
 
-## 根拠：参照されていない `E-xxx`
-
-```bash
-ls case/evidence/ | grep -oE '^E-[0-9]{3}' | sort -u > work/reconcile-evidence.txt
-cat case/hypotheses.md case/timeline.md case/decisions.md 2>/dev/null \
-  | grep -oE 'E-[0-9]{3}' | sort -u > work/reconcile-referenced.txt
-comm -23 work/reconcile-evidence.txt work/reconcile-referenced.txt | head -50
-```
-
-出力された `E-xxx` が反映漏れである。各根拠の「事実」の見出し直下だけを読み、関係する仮説へ反映する。
-
-## 質問：回答があるのに状態が進んでいない `Q-xxx`
+ワークスペースルートで、`case-records` スキルのフォルダにある `scripts/reconcile.py` を実行する。`<スキルのフォルダ>` は実際のパスに置き換える。`python3` がない環境では `python` を使う。
 
 ```bash
-for f in share/questions/Q-*.md; do
-  status=$(grep -m1 -E '^status:' "$f" | awk '{print $2}')
-  answer=$(awk '/^## 回答/{flag=1; next} /^## /{flag=0} flag' "$f" | grep -vE '^\s*$|<利用者が記入>' | head -1)
-  if { [ "$status" = "draft" ] || [ "$status" = "open" ]; } && [ -n "$answer" ]; then
-    echo "$f $status"
-  fi
-done | head -50
+python3 <スキルのフォルダ>/scripts/reconcile.py
 ```
 
-## 依頼：「進行中」なのに出力がある依頼
+スクリプトは読むだけで、ファイルを書き換えない。項目ごとの件数と、該当するIDまたはパスだけを出力する。
 
-`case/status.md` の「進行中」に書かれた出力パスを1件ずつ確認する。出力ファイルがあれば、その依頼の戻り値が反映されていない可能性がある。出力の要約部分だけを読み、反映するか、不完全なら「保留」に記録する。
+| 終了コード | 意味 | 次の対応 |
+|---:|---|---|
+| 0 | 反映漏れなし | 通常の作業へ進む |
+| 1 | 反映漏れあり | 下の表に従って反映し、もう一度実行する |
+| 2 | 書式の誤りがあり照合が不完全 | 「書式の誤り」の行を直し、もう一度実行する |
 
-```bash
-ls -l <進行中の依頼の出力パス> 2>/dev/null
-```
+`case/` がない場合も終了コード2になる。実行場所が正しく、新規案件であれば、照合せずに受付へ進む。
 
-## レビュー：判断に記録されていないレビュー結果
+根拠ファイルの `created` の誤りは、根拠ファイルを書き換えない。誤りがあった根拠IDを `case/status.md` の「保留」に記録し、その根拠が反映済みかを自分で確認する。
 
-```bash
-for f in work/review-*.md; do
-  grep -qF "$f" case/decisions.md 2>/dev/null || echo "$f"
-done | head -20
-```
+## 結果への対応
 
-## 更新日時：`case/status.md` より新しい根拠
+| 項目 | 対応 |
+|---|---|
+| 根拠 | 該当する根拠の「事実」の見出し直下だけを読み、関係する仮説へ反映する |
+| 質問 | 回答欄を読み、正本へ反映して状態を進める |
+| 依頼 | 出力の要約部分だけを読んで反映し、`requests` から外す。不完全なら「保留」に記録する |
+| レビュー | 判定を `case/decisions.md` に、レビュー結果のパス付きで記録する |
+| 更新日時 | 該当する根拠が反映済みかを確認し、`updated` を更新する |
 
-```bash
-grep -m1 -E '更新日時' case/status.md
-grep -h -m1 -E '^created:' case/evidence/E-*.md | sort | tail -1
-```
+反映した内容は `case/status.md` に記録する。
 
-最新の `created` が更新日時より新しければ、その時刻以降の根拠を「根拠」の照合結果と突き合わせる。
+## スクリプトを実行できない場合
 
-## 後片付け
-
-照合用の一時ファイル（`work/reconcile-*.txt`）は再生成できるため、残しても消してもよい。照合の結果と反映した内容は `case/status.md` に記録する。
+`SKILL.md` の「再開時の照合」の表を、ファイル名・ID・フロントマターだけを見て1項目ずつ確認し、スクリプトを実行できなかったことを `case/status.md` の「保留」に記録する。

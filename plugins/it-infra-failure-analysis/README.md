@@ -1,12 +1,12 @@
 # it-infra-failure-analysis
 
-ITインフラ（ネットワーク）障害の初動解析を支える OpenHands プラグイン。
+ITインフラ障害の初動解析を支える OpenHands プラグイン。
 
 ![スキル構成図](docs/skill-map.svg)
 
 ## 目的
 
-ネットワーク障害の初動解析を、次の3つの柱で支える。
+ITインフラ障害の初動解析を、次の3つの柱で支える。
 
 1. 顧客の曖昧な申告を、少数回の質問で必要情報へ変える
 2. ログや文書を全文読みせず、必要な部分だけを切り取る
@@ -23,7 +23,7 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 | 4 | [material-profiling](skills/material-profiling/SKILL.md) | 資料の形式、期間、時刻表現を把握する |
 | 5 | [context-extraction](skills/context-extraction/SKILL.md) | 必要な行・項目だけを有限件数で切り取る |
 | 6 | [log-analysis](skills/log-analysis/SKILL.md) | 集計、対応付け、異常開始点と根拠登録を行う |
-| 7 | [tool-development](skills/tool-development/SKILL.md) | 再現可能な解析プログラムとテストを整備する |
+| 7 | [tool-development](skills/tool-development/SKILL.md) | 標準コマンドで済まない解析に限り、再現可能なプログラムとテストを整備する |
 | 8 | [clarifying-questions](skills/clarifying-questions/SKILL.md) | 質問の内容、順序、優先度を決める |
 | 9 | [timeline-correlation](skills/timeline-correlation/SKILL.md) | 複数のログ・構成変更・申告症状を同じ時間軸に並べ、因果関係の候補を見つける |
 | 10 | [knowledge-lookup](skills/knowledge-lookup/SKILL.md) | マニュアル・公開情報・対応履歴を、出典付き・機密を除いた形で調べる |
@@ -54,7 +54,7 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 2. `material-profiling`
 3. `context-extraction`
 4. `log-analysis`
-5. `tool-development`
+5. `tool-development`（標準コマンドで済まない場合だけ）
 
 資料を原本ごと保存し、必要な部分だけを切り取って解析する。
 
@@ -133,6 +133,5 @@ plugin = Plugin.load("plugins/it-infra-failure-analysis")
 - [社員向けガイド](docs/staff-guide.md)
 - [顧客へのトーン規則](skills/customer-intake-ux/references/tone.md)
 - [質問順序の設計規則](skills/clarifying-questions/references/question-flow.md)
-- [機器・経路の推定規則](skills/clarifying-questions/references/device-inference.md)
-- [ルーター代表デモの解析観点](skills/log-analysis/references/network-router-demo.md)
+- [利用環境の推定規則](skills/clarifying-questions/references/device-inference.md)
 - [状態ファイルの雛形](skills/workspace-conventions/references/templates.md)

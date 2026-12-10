@@ -1,0 +1,24 @@
+# プラグインのローカルテスト用。使い方は README.md を参照。
+name: it-infra-test
+
+services:
+  agent-canvas:
+    image: ghcr.io/openhands/agent-canvas:${AGENT_CANVAS_TAG:-latest}
+    ports:
+      # 自分の PC からだけ接続できるようにする。127.0.0.1 は外さないこと
+      - "127.0.0.1:${HOST_PORT:-8000}:8000"
+    environment:
+      # セッションキーの入力を省く（localhost 限定の場合のみ使う）
+      AGENT_CANVAS_ALLOW_LAN_SESSION_KEY: "true"
+      AGENT_CANVAS_DISABLE_TELEMETRY: "1"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      # 設定、LLM の API キー、会話履歴
+      - openhands-data:/home/openhands/.openhands
+      # テスト対象のプラグイン（コンテナからは変更できない）
+      - ../../plugins/it-infra-failure-analysis:/home/openhands/.agents/plugins/it-infra-failure-analysis:ro
+      # 案件ワークスペース。tests/ は正解値を含むためマウントしない
+      - ./workspace:/projects
+
+volumes:
+  openhands-data:

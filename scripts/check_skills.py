@@ -14,7 +14,7 @@ EXPECTED_SKILLS = {
     "context-extraction", "workspace-conventions", "material-ingestion", "material-profiling",
     "log-analysis", "tool-development", "timeline-correlation",
     "hypothesis-verification", "config-review", "knowledge-lookup",
-    "reporting", "domain-network", "case-records",
+    "reporting", "case-records",
 }
 
 # RFC5737 / RFC1918 / リンクローカルのみ許可（テスト計画 0-6）
