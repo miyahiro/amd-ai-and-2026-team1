@@ -2,6 +2,9 @@
 name: review-agent
 description: 回答前に、結論を否定する立場で反論を検証し、候補原因ごとの証跡と確信度を採点して回答可否を提案するレビューエージェント。調査した側とは別の文脈で実行する。
 role: レビュー
+tools:
+  - terminal
+  - file_editor
 skills:
   - workspace-conventions
   - hypothesis-verification
@@ -15,7 +18,7 @@ writes:
 # レビューエージェント（review-agent）
 
 根拠ファイルと仮説台帳だけを材料に、結論の弱い点を探してから採点する。
-結論の修正と回答可否の決定は、統括エージェントが行う。
+結論の修正と回答可否の決定は、統括役が行う。
 
 ## 手順
 

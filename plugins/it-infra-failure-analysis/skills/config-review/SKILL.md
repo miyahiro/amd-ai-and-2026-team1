@@ -5,7 +5,7 @@ description: 設定ファイルとログの照合、既定値（デフォルト�
 
 # 設定レビュー手順
 
-最初に `../workspace-conventions/SKILL.md` を適用する。
+最初に `workspace-conventions` スキルを適用する。
 
 ## 0. 前提
 
@@ -63,7 +63,7 @@ description: 設定ファイルとログの照合、既定値（デフォルト�
 調査結果は次の形で記録する:
 
 - `knowledge/` に設定の調査記録（対象バージョン、抽出した項目、既定値依存の表、出典）
-- ログとの照合結果は、`../workspace-conventions/assets/evidence-template.md` を使って新しい `case/evidence/E-xxx.md` に書く（事実: 設定値とログの対応。解釈は書かない）
+- ログとの照合結果は、`workspace-conventions` スキルの `assets/evidence-template.md` を使って新しい `case/evidence/E-xxx.md` に書く（事実: 設定値とログの対応。解釈は書かない）
 - 「確認したいが資料がない」項目は質問案
 
 ## 5. 完了条件

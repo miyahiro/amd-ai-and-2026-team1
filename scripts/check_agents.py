@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""QA-1: エージェント定義ファイル（plugins/agents/*.md）の静的チェック。
+"""QA-1: エージェント定義ファイル（plugins/it-infra-failure-analysis/agents/*.md）の静的チェック。
 
 05-subagent-creation-plan.md §4.2 のチェックリストを機械検査する:
 - 1-1 必須構造（frontmatter の name/description/role/skills/writes）
-- 1-2 参照スキルの実在確認（plugins/skills/<name>/SKILL.md）
+- 1-2 参照スキルの実在確認（skills/<name>/SKILL.md）
 - 1-3 戻り値形式の明記（要約 + 根拠 ID + パス。生データ返却禁止）
 - 1-4 権限の明記（materials/ 読み取り専用、case/ 正本更新の制限）
 - 1-5 出力先フォルダが設計書 §6.1 の構成と一致（workspaces の既知フォルダ名のみ）
 - 1-6 機密パターン掃除（実在風の IP・メール。RFC5737/プライベートは許可）
 - 1-7 文字コード UTF-8 (BOM なし)、LF、行数上限 200
+- 1-8 tools の指定（指定がないとサブエージェントはコマンドもファイル操作も使えない。
+  委譲は統括役だけが行うため task_tool_set は不可）
 """
 import argparse
 import re
@@ -16,8 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AGENTS_DIR = ROOT / "plugins" / "agents"
-SKILLS_DIR = ROOT / "plugins" / "skills"
+PLUGIN_DIR = ROOT / "plugins" / "it-infra-failure-analysis"
+AGENTS_DIR = PLUGIN_DIR / "agents"
+SKILLS_DIR = PLUGIN_DIR / "skills"
 
 # workspaces の既知フォルダ（設計書 §6.1）
 KNOWN_DIRS = {
@@ -101,30 +104,34 @@ def check_agent(path: Path):
         if not (SKILLS_DIR / s / "SKILL.md").exists():
             errors.append(f"1-2: 参照スキル '{s}' が存在しない")
 
-    # 1-3 戻り値形式（オーケストレーター系は「受け付け側」なので対象外）
-    is_orchestrator = name.startswith("orchestrator")
-    if not is_orchestrator:
-        if not re.search(r"要約.*根拠.*出力", body, re.DOTALL) and "戻り値" not in body:
-            errors.append("1-3: 戻り値の書式（要約+根拠ID+パス）が定義されていない")
-        if not re.search(r"(含めない|含め.*せず|返さ)", body):
-            errors.append("1-3: 生データ・長い出力を戻り値に含めない旨が明記されていない")
-    else:
-        if "受け付け" not in body and "採用せず" not in body and "再提出" not in body:
-            warnings.append("1-3: 戻り値の受領基準（生データの再依頼）の記載を推奨")
+    # 1-3 戻り値形式
+    if not re.search(r"要約.*根拠.*出力", body, re.DOTALL) and "戻り値" not in body:
+        errors.append("1-3: 戻り値の書式（要約+根拠ID+パス）が定義されていない")
+    if not re.search(r"(含めない|含め.*せず|返さ)", body):
+        errors.append("1-3: 生データ・長い出力を戻り値に含めない旨が明記されていない")
 
     # 1-4 権限
-    if not is_orchestrator:
-        if not re.search(r"materials/", body + fm_text) or "読み取り専用" not in (body + fm_text):
-            errors.append("1-4: materials/ 読み取り専用が明記されていない")
-        if not re.search(r"case/", body + fm_text):
-            warnings.append("1-4: case/ の取り扱い（正本更新の可否）の明記を推奨")
-        elif re.search(r"case/(?!evidence)", body + fm_text) and "更新しません" not in (body + fm_text) and "更新しない" not in (body + fm_text):
-            # case/ への言及があるのに「更新しない」の誓約がない
-            if name != "orchestrator" and not re.search(r"更新(しません|しない)", body):
-                errors.append("1-4: case/ 正本の更新禁止が明記されていない")
+    if not re.search(r"materials/", body + fm_text) or "読み取り専用" not in (body + fm_text):
+        errors.append("1-4: materials/ 読み取り専用が明記されていない")
+    if not re.search(r"case/", body + fm_text):
+        warnings.append("1-4: case/ の取り扱い（正本更新の可否）の明記を推奨")
+    elif re.search(r"case/(?!evidence)", body + fm_text) and not re.search(r"更新(しません|しない)", body + fm_text):
+        # case/ への言及があるのに「更新しない」の誓約がない
+        errors.append("1-4: case/ 正本の更新禁止が明記されていない")
+
+    # 1-8 ツール
+    tools_block = re.search(r"^tools:\n((?:  - .+\n)+)", fm_text + "\n", re.MULTILINE)
+    inline_tools = re.search(r"^tools:\s*\[(.+)\]", fm_text, re.MULTILINE)
+    if tools_block:
+        tool_names = [l.strip().lstrip("- ").strip() for l in tools_block.group(1).splitlines()]
+    elif inline_tools:
+        tool_names = [x.strip() for x in inline_tools.group(1).split(",")]
     else:
-        if "正本" not in body:
-            errors.append("1-4: オーケストレーターは case/ 正本の更新権限の記載が必須")
+        tool_names = []
+    if not tool_names:
+        errors.append("1-8: tools が指定されていない")
+    if "task_tool_set" in tool_names:
+        errors.append("1-8: 委譲は統括役だけが行うため、task_tool_set は指定できない")
 
     # 1-5 出力先フォルダ
     writes_block = re.search(r"^writes:\n((?:  - .+\n)+)", fm_text, re.MULTILINE)
@@ -154,8 +161,8 @@ def check_agent(path: Path):
 def main():
     global AGENTS_DIR, SKILLS_DIR
     ap = argparse.ArgumentParser(description="QA-1 エージェント定義の静的チェック")
-    ap.add_argument("--agents-dir", help="エージェント定義ディレクトリ（既定: plugins/agents）")
-    ap.add_argument("--skills-dir", help="スキルディレクトリ（既定: plugins/skills）")
+    ap.add_argument("--agents-dir", help="エージェント定義ディレクトリ（既定: プラグインの agents/）")
+    ap.add_argument("--skills-dir", help="スキルディレクトリ（既定: プラグインの skills/）")
     args = ap.parse_args()
     if args.agents_dir:
         AGENTS_DIR = Path(args.agents_dir).resolve()

@@ -15,6 +15,8 @@ docker compose -f env/test/docker-compose.yaml down -v    # 停止して設定�
 
 画面は <http://localhost:8000/canvas>。初回は画面の設定で LLM のモデルと API キーを登録する。
 
+続けて、[プラグインの README](../../plugins/it-infra-failure-analysis/README.md) の「2. エージェントプロファイルを作る」に従ってプロファイルを作り、そのプロファイルで会話を始める。プラグインとスキルの配置は compose ファイルが行う。
+
 ## テストケースの用意
 
 `env/test/workspace/` がコンテナの `/projects` になる。`tests/workspaces/` には過去の実行結果が含まれるため、丸ごとコピーせず、`tests/fixtures/` の資料だけを置く。例（case-02）:

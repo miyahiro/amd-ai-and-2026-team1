@@ -9,7 +9,7 @@ description: 障害資料の原本を変更せず、zip・tar・tar.gz・gz等�
 
 ## 前提
 
-最初に `../workspace-conventions/SKILL.md` を適用する。書き込み先は、原則として `workspace-data/extracted/`、必要なら `workspace-data/normalized/`、および資料台帳に限る。
+最初に `workspace-conventions` スキルを適用する。書き込み先は、原則として `workspace-data/extracted/`、必要なら `workspace-data/normalized/`、および資料台帳に限る。
 
 対象は、障害申告と追加回答、機器・システムのテキストログ、構成情報に加え、PDFの製品マニュアル、Excelの過去対応履歴、PDF・Wordの社内技術文書を含む。資料を外部サービスへ送信せず、原本は保全する。
 

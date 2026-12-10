@@ -5,11 +5,11 @@ description: 顧客がITに詳しくない前提で、操作手順だけで答�
 
 # Customer intake UX
 
-顧客は「使えない」しか言えなくて当然、という前提で設ける。怒っている顧客にも、まず誠意と配慮が伝わる文体で始める。解析側に必要な情報を、顧客が機械的に操作すれば取れる形へ変換する。質問の**内容と順序**は`../clarifying-questions/SKILL.md`で決め、このスキルは**文面・操作案内・謝意の伝え方**を担う。
+顧客は「使えない」しか言えなくて当然、という前提で設ける。怒っている顧客にも、まず誠意と配慮が伝わる文体で始める。解析側に必要な情報を、顧客が機械的に操作すれば取れる形へ変換する。質問の**内容と順序**は`clarifying-questions` スキルで決め、このスキルは**文面・操作案内・謝意の伝え方**を担う。
 
 ## 前提
 
-最初に `../workspace-conventions/SKILL.md` を適用する。初回申告の整理は`../intake-triage/SKILL.md`を使う。質問の順序は`../clarifying-questions/SKILL.md`と`../clarifying-questions/references/question-flow.md`に従い、利用環境の推定は`../clarifying-questions/references/device-inference.md`を参照する。このスキルは顧客へ送る1通の文面だけを作る。
+最初に `workspace-conventions` スキルを適用する。初回申告の整理は`intake-triage` スキルを使う。質問の順序は`clarifying-questions` スキルの `references/question-flow.md`に従い、利用環境の推定は`clarifying-questions` スキルの `references/device-inference.md`を参照する。このスキルは顧客へ送る1通の文面だけを作る。
 
 ## 手順
 
@@ -53,7 +53,7 @@ description: 顧客がITに詳しくない前提で、操作手順だけで答�
 
 ### 4. 質問の形式を選ぶ
 
-1. `../clarifying-questions/SKILL.md`が決めた質問モードに従う。
+1. `clarifying-questions` スキルが決めた質問モードに従う。
 2. 初回連絡で必須情報を一度に集めたい場合は、`form`を使う。
 3. 顧客が混乱している、怒っている、ITに不慣れな場合は`single`を使う。
 4. 顧客が説明を書ける場合は、`open`を使って、状況を文章で引き出す。

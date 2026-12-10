@@ -30,19 +30,21 @@ ITインフラ障害の初動解析を、次の3つの柱で支える。
 | 11 | [config-review](skills/config-review/SKILL.md) | 設定とログを照合し、既定値に依存している箇所と変更履歴を洗い出す |
 | 12 | [hypothesis-verification](skills/hypothesis-verification/SKILL.md) | 仮説と反証を台帳で管理し、根本原因を判定基準（4点）で判定する |
 | 13 | [reporting](skills/reporting/SKILL.md) | 事実・推測・不明を書き分け、危険操作に警告を付けた報告書を作る |
-| 14 | [case-records](skills/case-records/SKILL.md) | 正本と質問の状態を情報が得られるたびに更新し、再開時に反映漏れを照合する（統括エージェントが使う） |
+| 14 | [case-records](skills/case-records/SKILL.md) | 正本と質問の状態を情報が得られるたびに更新し、再開時に反映漏れを照合する（統括役が使う） |
+| 15 | [orchestration](skills/orchestration/SKILL.md) | 状態を判断して各エージェントへ依頼し、質問案と回答案を作る（統括役が使う） |
 
 ## 使い方
 
 ### 1. 初回申告だけの段階
 
-次の5スキルだけを使う。
+次の6スキルだけを使う。
 
-1. `workspace-conventions`
-2. `case-records`
-3. `intake-triage`
-4. `customer-intake-ux`
-5. `clarifying-questions`
+1. `orchestration`
+2. `workspace-conventions`
+3. `case-records`
+4. `intake-triage`
+5. `customer-intake-ux`
+6. `clarifying-questions`
 
 この段階では、原因を推定しない。怒っている顧客にも誠意が伝わる質問で、必要情報を揃える。運用側は、エージェントが作った質問文の確認と承認だけを行う。
 
@@ -89,36 +91,75 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-`orchestrator-agent` が案件の状態を判断し、残りの3エージェントへ作業を依頼する。
+サポート要員と会話するエージェントが**統括役**になる。統括役は `orchestration` スキルに従い、次の3エージェントへ作業を依頼する。
 
 | エージェント | 役割 |
 |---|---|
-| [orchestrator-agent](agents/orchestrator-agent.md) | 状態の判断、作業の依頼、正本の更新、質問案と報告書案の作成 |
 | [material-agent](agents/material-agent.md) | 資料の取り込みと概要調査 |
 | [analysis-agent](agents/analysis-agent.md) | ログ解析、解析プログラム、時系列、設定・文書・事例の調査 |
 | [review-agent](agents/review-agent.md) | 結論への反論と、回答前の品質採点 |
 
-解析の流れ、回答の種類、終了条件は [orchestrator-agent](agents/orchestrator-agent.md) に定義している。
+解析の流れ、回答の種類、終了条件は [orchestration](skills/orchestration/SKILL.md) に定義している。
 目的と使用スキルの一覧は、[設計書](../../docs/design.md)にまとめている。
+
+## 導入と設定
+
+OpenHands（Agent Canvas、SDK 1.67.0）では、次の3つが必要になる。
+
+### 1. プラグインとスキルを配置する
+
+| コピー元 | コピー先 |
+|---|---|
+| このプラグインのフォルダ | `~/.agents/plugins/it-infra-failure-analysis/` |
+| このプラグインの `skills/` の中身 | `~/.agents/skills/` |
+
+スキルを2か所に置くのは、エージェント定義の `skills:` がプラグイン内のスキルを参照できず、ユーザーまたはプロジェクトのスキルフォルダから名前を解決するためである。置かないと、エージェントは登録されない（ログに `Skipping plugin agent` が出る）。プラグインを更新したら、`~/.agents/skills/` も更新する。
+
+### 2. エージェントプロファイルを作る
+
+画面の `Settings` → `Agent` で、このプラグイン用のプロファイルを作る。
+
+| 項目 | 設定 |
+|---|---|
+| `Tools` | `Choose tools` にして、`task_tool_set`、`terminal`、`file_editor`、`task_tracker` と、そのほか使いたいツールを選ぶ |
+| `System prompt` | `Default + your instructions` にして、下の1行を追加する |
+
+```text
+ITインフラ障害の解析では、最初に orchestration スキルを読み込み、その手順に従う。
+```
+
+サブエージェントは、統括役が持つツールしか使えない。`terminal` や `file_editor` を外すと、委譲できなくなる。
+
+### 3. 動作を確認する
+
+作成したプロファイルで新しい会話を始め、ログに `Skipping plugin agent` が出ないことと、資料を渡したときに `material-agent` へ依頼することを確認する。
 
 ## カスタムエージェントの追加
 
-`agents/` に `<エージェント名>.md` を1つ作る。先頭のフロントマターに `name` と `description` を書き、本文にエージェントへの指示を書く。エージェントは、このプラグインのスキルとフックを使える。
+`agents/` に `<エージェント名>.md` を1つ作る。先頭のフロントマターに `name`、`description`、`tools`、`skills` を書き、本文にエージェントへの指示を書く。
 
 ```markdown
 ---
 name: log-analyst
 description: 届いたログから異常開始点を特定し、根拠IDを付けて報告するエージェント
+tools:
+  - terminal
+  - file_editor
+skills:
+  - workspace-conventions
+  - log-analysis
 ---
 
 # ログ解析エージェント
 
-`workspace-conventions` の規則に従い、`context-extraction` と `log-analysis` を使って解析する。
+`workspace-conventions` の規則に従い、`log-analysis` を使って解析する。
 ```
 
-`agents/` 内の `.md` はすべてエージェント定義として読み込まれるため、説明用の文書はここに置かない。
+- `tools` を書かないと、コマンド実行もファイルの読み書きもできない。
+- 追加したエージェントは、`orchestration` スキルの「依頼先」にも書く。
+- `agents/` 内の `.md` はすべてエージェント定義として読み込まれるため、説明用の文書はここに置かない。
 
-## 読み込み方
+## SDK から読み込む場合
 
 ```python
 from openhands.sdk.plugin import Plugin

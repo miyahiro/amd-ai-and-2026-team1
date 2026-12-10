@@ -12,7 +12,7 @@
 2. 各回答ごとの推定方法
 3. 推定結果の記録方法
 
-顧客への文面作成は`../../customer-intake-ux/SKILL.md`、質問の順序は`question-flow.md`が担う。
+顧客への文面作成は`customer-intake-ux` スキル、質問の順序は`question-flow.md`が担う。
 
 ## 把握する項目
 

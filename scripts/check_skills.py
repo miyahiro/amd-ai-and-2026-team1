@@ -14,7 +14,7 @@ EXPECTED_SKILLS = {
     "context-extraction", "workspace-conventions", "material-ingestion", "material-profiling",
     "log-analysis", "tool-development", "timeline-correlation",
     "hypothesis-verification", "config-review", "knowledge-lookup",
-    "reporting", "case-records",
+    "reporting", "case-records", "orchestration",
 }
 
 # RFC5737 / RFC1918 / リンクローカルのみ許可（テスト計画 0-6）
@@ -73,13 +73,21 @@ def check(skill_dir: Path):
     if re.search(r"^#{1,2}\s*サブエージェント(?!へ返す)", text, re.MULTILINE):
         failures.append(f"{name}: サブエージェント定義（Who）が含まれている。スキルは How のみ")
 
-    # 0-4 相互リンク（SKILL.md から参照する同階層ファイル）
-    body_no_fm = text[m.end():]
-    # 他スキルへの参照（../<skill>/references/...）も含めて解決する
-    for ref in re.findall(r"(?:\.\./[\w-]+/)?references/[\w./-]+", body_no_fm):
-        target = skill_dir / ref
-        if not target.exists():
-            failures.append(f"{name}: 参照ファイルが存在しない: {ref}")
+    # 0-4 参照（別のスキルは名前で指す。ファイルは参照先スキルのフォルダからの相対パス）
+    for doc in sorted(skill_dir.rglob("*.md")):
+        where = f"{name}/{doc.relative_to(skill_dir).as_posix()}"
+        body = doc.read_text(encoding="utf-8")
+        if "../" in body:
+            failures.append(f"{where}: ../ による参照がある。別のスキルは「`<名前>` スキル」と書く")
+        for other in re.findall(r"`([a-z][a-z0-9-]*)` スキル", body):
+            if other not in EXPECTED_SKILLS:
+                failures.append(f"{where}: 存在しないスキルを参照: {other}")
+        # 「`<名前>` スキルの `references/...`」は参照先、それ以外は自分のスキル内
+        for other, ref in re.findall(
+                r"(?:`([a-z][a-z0-9-]*)` スキルの ?)?`((?:references|assets|scripts)/[\w./-]+)`", body):
+            base = skill_dir.parent / other if other else skill_dir
+            if not (base / ref).exists():
+                failures.append(f"{where}: 参照ファイルが存在しない: {other or name}/{ref}")
 
     # 0-5 ID 規約の整合（3 桁)
     for bad in BAD_ID_RE.findall(text):

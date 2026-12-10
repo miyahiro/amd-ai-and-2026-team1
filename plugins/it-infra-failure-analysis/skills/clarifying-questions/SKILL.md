@@ -5,11 +5,11 @@ description: 顧客の「使えない」などの曖昧な初回申告を、原�
 
 # Clarifying questions
 
-初回申告の曖昧さをそのまま解析へ持ち込まず、不足情報を特定の質問へ変える。質問は「原因を特定するための情報」を引き出す手段であり、質問自体が解析の結論を作らない。質問の**内容と順序**はこのスキルで決め、顧客への**文面**は`../customer-intake-ux/SKILL.md`へ委ねる。順序の詳細は`references/question-flow.md`を、利用環境の推定は`references/device-inference.md`を使う。
+初回申告の曖昧さをそのまま解析へ持ち込まず、不足情報を特定の質問へ変える。質問は「原因を特定するための情報」を引き出す手段であり、質問自体が解析の結論を作らない。質問の**内容と順序**はこのスキルで決め、顧客への**文面**は`customer-intake-ux` スキルへ委ねる。順序の詳細は`references/question-flow.md`を、利用環境の推定は`references/device-inference.md`を使う。
 
 ## 前提
 
-最初に `../workspace-conventions/SKILL.md` を適用する。既存の`Q-xxx`と`dedupe_key`を確認し、同じ意味の質問を重複して登録しない。
+最初に `workspace-conventions` スキルを適用する。既存の`Q-xxx`と`dedupe_key`を確認し、同じ意味の質問を重複して登録しない。
 
 ## 手順
 
@@ -77,7 +77,7 @@ description: 顧客の「使えない」などの曖昧な初回申告を、原�
 ### 4. 質問の内容を確定する
 
 - 質問は日本語で書き、専門用語には補足を添える。
-- 顧客への文面は`../customer-intake-ux/SKILL.md`へ委ねる。
+- 顧客への文面は`customer-intake-ux` スキルへ委ねる。
 - 顧客が答えやすい選択肢や形式を示す。
 - 質問モードに合わせて、次のいずれかの形にする。
   - `form`：必須項目を列挙し、最後に「その他」の自由記述欄を置く
@@ -100,7 +100,7 @@ description: 顧客の「使えない」などの曖昧な初回申告を、原�
 
 ### 6. 質問を登録する
 
-質問は`share/questions/Q-xxx.md`へ登録する。書式は`../workspace-conventions/references/templates.md`を使う。
+質問は`share/questions/Q-xxx.md`へ登録する。書式は`workspace-conventions` スキルの `references/templates.md`を使う。
 
 - 質問ごとに`dedupe_key`を付ける。
 - `blocks`には、その質問が回答を待つ仮説IDを入れる。

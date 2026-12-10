@@ -18,7 +18,7 @@
     </style>
   </defs>
 
-  <text class="title" x="60" y="70">障害解析スキル構成（15スキル）</text>
+  <text class="title" x="60" y="70">障害解析スキル構成（16スキル）</text>
   <text class="note" x="60" y="110">初回申告 → 少数回の質問 → 資料解析 → 仮説の検証 → 根拠付き報告</text>
 
   <!-- 共通 -->
@@ -26,25 +26,30 @@
   <text class="group-title" x="90" y="182">共通</text>
   <text class="group-sub" x="160" y="182">全工程で適用する</text>
 
-  <rect class="box" x="100" y="205" width="500" height="110"/>
-  <text class="box-title" x="120" y="242">2. workspace-conventions</text>
-  <text class="box-sub" x="120" y="272">フォルダ、ID、根拠、再開手順の共通ルール</text>
-  <text class="box-sub" x="120" y="298">全エージェントが使う</text>
+  <rect class="box" x="85" y="205" width="395" height="110"/>
+  <text class="box-title" x="100" y="242">15. orchestration</text>
+  <text class="box-sub" x="100" y="272">状態を判断して作業を依頼し、</text>
+  <text class="box-sub" x="100" y="298">回答案を作る（統括役が使う）</text>
 
-  <rect class="box" x="645" y="205" width="500" height="110"/>
-  <text class="box-title" x="665" y="242">14. case-records</text>
-  <text class="box-sub" x="665" y="272">正本を情報が得られるたびに更新し、</text>
-  <text class="box-sub" x="665" y="298">再開時に反映漏れを照合する（統括が使う）</text>
+  <rect class="box" x="502" y="205" width="395" height="110"/>
+  <text class="box-title" x="517" y="242">2. workspace-conventions</text>
+  <text class="box-sub" x="517" y="272">フォルダ、ID、根拠の共通ルール</text>
+  <text class="box-sub" x="517" y="298">統括役と全エージェントが使う</text>
 
-  <rect class="box" x="1190" y="205" width="500" height="110"/>
-  <text class="box-title" x="1210" y="242">5. context-extraction</text>
-  <text class="box-sub" x="1210" y="272">ログや文書から必要な行だけを</text>
-  <text class="box-sub" x="1210" y="298">有限件数で切り取る</text>
+  <rect class="box" x="919" y="205" width="395" height="110"/>
+  <text class="box-title" x="934" y="242">14. case-records</text>
+  <text class="box-sub" x="934" y="272">正本の更新と、再開時の</text>
+  <text class="box-sub" x="934" y="298">反映漏れの照合（統括役が使う）</text>
+
+  <rect class="box" x="1336" y="205" width="395" height="110"/>
+  <text class="box-title" x="1351" y="242">5. context-extraction</text>
+  <text class="box-sub" x="1351" y="272">ログや文書から必要な行だけを</text>
+  <text class="box-sub" x="1351" y="298">有限件数で切り取る</text>
 
   <!-- 受付と質問 -->
   <rect class="group" x="60" y="380" width="400" height="690"/>
   <text class="group-title" x="90" y="422">受付と質問</text>
-  <text class="group-sub" x="90" y="450">orchestrator-agent</text>
+  <text class="group-sub" x="90" y="450">統括役</text>
 
   <rect class="box" x="85" y="470" width="350" height="100"/>
   <text class="box-title" x="103" y="502">0. intake-triage</text>
@@ -114,7 +119,7 @@
   <!-- 検証と報告 -->
   <rect class="group" x="1350" y="380" width="400" height="690"/>
   <text class="group-title" x="1380" y="422">検証と報告</text>
-  <text class="group-sub" x="1380" y="450">orchestrator-agent、review-agent</text>
+  <text class="group-sub" x="1380" y="450">統括役、review-agent</text>
 
   <rect class="box" x="1375" y="470" width="350" height="100"/>
   <text class="box-title" x="1393" y="502" style="font-size:19px">12. hypothesis-verification</text>

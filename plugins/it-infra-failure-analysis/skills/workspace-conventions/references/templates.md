@@ -1,6 +1,6 @@
 # 状態ファイルの雛形
 
-必要になったファイルへ、該当部分だけをコピーして使う。`<...>`は実際の値へ置き換える。根拠ファイル（`case/evidence/E-xxx.md`）の雛形は、`../assets/evidence-template.md`に置く。
+必要になったファイルへ、該当部分だけをコピーして使う。`<...>`は実際の値へ置き換える。根拠ファイル（`case/evidence/E-xxx.md`）の雛形は、このスキルの`assets/evidence-template.md`に置く。
 
 ## `case/case.md`
 

@@ -9,7 +9,7 @@ description: 大きな障害ログや設定資料を全文読みせず、種類�
 
 ## 前提
 
-最初に `../workspace-conventions/SKILL.md` を適用する。`materials/manifest.md`、または配置変更時は `workspace-data/manifest.md` を読み、調査対象を資料IDで列挙する。台帳の配置が不明な場合は、ワークスペースルートの2箇所だけを確認して推測で決めない。
+最初に `workspace-conventions` スキルを適用する。`materials/manifest.md`、または配置変更時は `workspace-data/manifest.md` を読み、調査対象を資料IDで列挙する。台帳の配置が不明な場合は、ワークスペースルートの2箇所だけを確認して推測で決めない。
 
 機器・システムのログだけでなく、障害申告・追加回答・構成情報・PDFマニュアル・Excel過去履歴・Word技術文書を対象にする。資料の種類が違っても、後の工程で出典位置まで戻れることを共通の完了条件とする。
 

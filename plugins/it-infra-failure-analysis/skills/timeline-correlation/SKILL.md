@@ -5,7 +5,7 @@ description: 異なる種類のイベント（複数ログ・構成変更・申�
 
 # 時系列コリレーション手順
 
-最初に `../workspace-conventions/SKILL.md` を適用する。
+最初に `workspace-conventions` スキルを適用する。
 
 ## 0. 前提
 
@@ -66,7 +66,7 @@ description: 異なる種類のイベント（複数ログ・構成変更・申�
 
 1. 正規化した時刻の表記ルール（タイムゾーン、精度区分）
 2. 間引き済みのタイムライン表（3. の形式。全体を見渡すための一覧）
-3. 正本へ反映する事象（1件ずつ、`../workspace-conventions/references/templates.md` の「`case/timeline.md`の1件分」の書式で書く。オーケストレーターがそのまま正本へ移せるようにする）
+3. 正本へ反映する事象（1件ずつ、`workspace-conventions` スキルの `references/templates.md` の「`case/timeline.md`の1件分」の書式で書く。オーケストレーターがそのまま正本へ移せるようにする）
 4. 因果関係の候補（時間差つき）
 5. 時系列上の矛盾・未確定事項
 

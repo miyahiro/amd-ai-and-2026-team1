@@ -5,7 +5,7 @@ description: 「なぜ」を繰り返して仮説を立て、支持根拠と反�
 
 # 仮説検証手順
 
-最初に `../workspace-conventions/SKILL.md` を適用する。
+最初に `workspace-conventions` スキルを適用する。
 
 ## 0. 原則
 
@@ -29,7 +29,7 @@ description: 「なぜ」を繰り返して仮説を立て、支持根拠と反�
 
 ## 2. 仮説台帳の運用
 
-`case/hypotheses.md` に、`../workspace-conventions/references/templates.md` の「`case/hypotheses.md`の1件分」の書式で管理する。追加情報で内容や状態が変わったら、「前回からの変更」に変更点と根拠IDを書く。
+`case/hypotheses.md` に、`workspace-conventions` スキルの `references/templates.md` の「`case/hypotheses.md`の1件分」の書式で管理する。追加情報で内容や状態が変わったら、「前回からの変更」に変更点と根拠IDを書く。
 
 状態遷移: `open` →（検証）→ `supported` / `rejected` / `needs-info` →（判定基準を満たし反論解消）→ `confirmed`
 

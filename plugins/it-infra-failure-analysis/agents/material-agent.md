@@ -2,6 +2,9 @@
 name: material-agent
 description: 受領資料を原本のまま安全に展開して台帳へ登録し、種類・期間・件数・形式・時刻表現を調べる資料準備エージェント。内容の解釈や原因推定は行わない。
 role: 資料準備
+tools:
+  - terminal
+  - file_editor
 skills:
   - workspace-conventions
   - material-ingestion

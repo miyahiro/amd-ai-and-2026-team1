@@ -7,7 +7,7 @@ description: 案件の正本（case/）と質問（share/questions/）を、情�
 
 会話のコンテキストはセッションの終了や要約で失われる。判断に必要な情報を正本へ漏れなく残し、新しいセッションでも記録だけで状況を復元できるようにする。
 
-フォルダの境界、ID、根拠の書き方は `../workspace-conventions/SKILL.md` に従う。各ファイルの書式は `../workspace-conventions/references/templates.md` を使う。
+フォルダの境界、ID、根拠の書き方は `workspace-conventions` スキルに従う。各ファイルの書式は `workspace-conventions` スキルの `references/templates.md` を使う。
 
 ## 1. 再開時の照合
 
@@ -42,7 +42,7 @@ description: 案件の正本（case/）と質問（share/questions/）を、情�
 
 ### 出来事ごとの更新先
 
-段階は `orchestrator-agent` の「解析の流れ」の段階を指す。統括役が自分で判断したこと、依頼したことも、受け取った情報と同じく記録する。
+段階は `orchestration` スキルの「解析の流れ」の段階を指す。統括役が自分で判断したこと、依頼したことも、受け取った情報と同じく記録する。
 
 | 段階 | 出来事 | 更新するもの |
 |---:|---|---|

@@ -5,7 +5,7 @@ description: マニュアル・公開情報・対応履歴の調べ方。出典�
 
 # ナレッジ検索手順
 
-最初に `../workspace-conventions/SKILL.md` を適用する。
+最初に `workspace-conventions` スキルを適用する。
 
 ## 0. 原則
 

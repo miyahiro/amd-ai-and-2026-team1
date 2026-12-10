@@ -17,6 +17,8 @@ services:
       - openhands-data:/home/openhands/.openhands
       # テスト対象のプラグイン（コンテナからは変更できない）
       - ../../plugins/it-infra-failure-analysis:/home/openhands/.agents/plugins/it-infra-failure-analysis:ro
+      # エージェント定義の skills: はユーザーのスキルフォルダから解決されるため、ここにも置く
+      - ../../plugins/it-infra-failure-analysis/skills:/home/openhands/.agents/skills:ro
       # 案件ワークスペース。tests/ は正解値を含むためマウントしない
       - ./workspace:/projects
 
