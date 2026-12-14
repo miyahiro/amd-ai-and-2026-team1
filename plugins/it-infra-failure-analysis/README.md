@@ -100,7 +100,7 @@ it-infra-failure-analysis/
 | [review-agent](agents/review-agent.md) | 結論への反論と、回答前の品質採点 |
 
 解析の流れ、回答の種類、終了条件は [orchestration](skills/orchestration/SKILL.md) に定義している。
-目的と使用スキルの一覧は、[設計書](../../docs/design.md)にまとめている。
+目的と使用スキルの一覧は、[設計書](../../docs/design_full.md)にまとめている。
 
 ## 導入と設定
 

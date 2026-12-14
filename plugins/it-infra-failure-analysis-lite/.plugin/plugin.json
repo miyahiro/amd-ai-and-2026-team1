@@ -1,0 +1,6 @@
+{
+  "name": "it-infra-failure-analysis-lite",
+  "version": "0.1.0",
+  "description": "ITインフラ障害の初動解析を、少ない応答時間とトークンで支える簡易版スキル集。親エージェント1つが受付、資料の取り込み、解析、回答案の作成までを行う。",
+  "author": "amd-ai-and-2026-team1"
+}

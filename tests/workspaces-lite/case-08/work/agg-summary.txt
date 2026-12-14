@@ -1,0 +1,36 @@
+# 集計結果（再生成可能） 対象: M-003 big_router.log (JST)
+## メッセージ種別ごとの件数
+  24521 %DHCPD-6-LEASE
+   2477 %SYS-6-CONFIG
+   1300 %NAT-4-DROP
+    580 %SESSION-6-OPEN
+    380 %SESSION-6-ABORT
+    200 %SESSION-6-CLOSE
+     48 %NAT-4-TOOMANY
+     28 %LINK-3-UPDOWN
+     28 %LINEPROTO-5-UPDOWN
+     12 %SYS-3-RESOURCE
+## TOOMANY 10分枠
+     18 10:40
+     20 10:50
+     10 11:00
+## DROP 10分枠
+    479 10:40
+    539 10:50
+    282 11:00
+## DROP 送信元/24
+   1300 10.10.10
+## ABORT 10分枠
+    380 10:20
+## OPEN/CLOSE 10分枠(OPEN)
+      4 09:00
+      4 09:10
+      7 09:20
+     10 09:30
+     10 09:40
+      8 09:50
+     10 10:00
+      7 10:10
+    520 10:20
+## Gi0/0/1 LINK-3 down 回数
+14

@@ -1,6 +1,6 @@
 # 解析状況の記録ルールは有効に働くか
 
-対象: [設計書「5. 解析状況の記録（メモリ）」](../design.md)と、それを実装した `case-records`・`workspace-conventions` スキル（2026-12-08 時点）
+対象: [設計書「5. 解析状況の記録（メモリ）」](../design_full.md)と、それを実装した `case-records`・`workspace-conventions` スキル（2026-12-08 時点）
 
 ## 結論
 

@@ -3,6 +3,8 @@
 
 使い方: python3 scripts/check_skills.py [<skills_dir>]
 デフォルトの対象: <このスクリプトの親>/../plugins/it-infra-failure-analysis/skills
+簡易版: python3 scripts/check_skills.py plugins/it-infra-failure-analysis-lite/skills
+（スキル名がすべて lite- で始まる場合、簡易版のスキル一覧で検査する）
 """
 import re
 import sys
@@ -15,6 +17,11 @@ EXPECTED_SKILLS = {
     "log-analysis", "tool-development", "timeline-correlation",
     "hypothesis-verification", "config-review", "knowledge-lookup",
     "reporting", "case-records", "orchestration",
+}
+
+# 簡易版プラグイン（it-infra-failure-analysis-lite）のスキル
+LITE_SKILLS = {
+    "lite-workflow", "lite-intake", "lite-material", "lite-analysis", "lite-report",
 }
 
 # RFC5737 / RFC1918 / リンクローカルのみ許可（テスト計画 0-6）
@@ -132,8 +139,11 @@ def main():
     here = Path(__file__).resolve().parent
     skills_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "plugins" / "it-infra-failure-analysis" / "skills"
 
+    global EXPECTED_SKILLS
     dirs = sorted(d for d in skills_dir.iterdir() if d.is_dir())
     actual = {d.name for d in dirs}
+    if actual and all(n.startswith("lite-") for n in actual):
+        EXPECTED_SKILLS = LITE_SKILLS
     for missing in EXPECTED_SKILLS - actual:
         failures.append(f"{missing}: スキルディレクトリが存在しない")
     for extra in actual - EXPECTED_SKILLS:
